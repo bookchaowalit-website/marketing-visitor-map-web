@@ -37,7 +37,7 @@ Sources: `app/page.tsx`, `lib/visits.ts`, `lib/use-stored-state.ts`, `app/api/mc
 - การจับคู่เมืองใช้ชื่อ time zone ตามกฎ regex ไม่ใช่ระยะทาง (เช่น `America/New_York` ได้ San Francisco, `UTC` ไม่ได้เมือง)
 - ไม่มี geolocation ผ่าน IP หรือ GPS, ไม่มีผู้เยี่ยมชมจริง, ไม่มี backend ที่เก็บข้อมูล; ล้าง site data แล้วจุดหาย
 - ข้อมูลจุดไม่ออกจากเบราว์เซอร์ ยกเว้นรายงาน error ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`beforeSend` ลบ request, user, breadcrumbs, extra, ตัด query/hash ใน URL และข้อความ error, ไม่ส่ง performance transaction); ค่านี้ตั้งบน Vercel จริงหรือไม่ [ต้องยืนยัน]
-- การ deploy: `PRODUCT.md` (2026-10-23) บอกว่า Git link ของ Vercel ยังชี้ repo เก่า ทำให้ push ไป main ไม่ deploy; สถานะวันนี้ [ต้องยืนยัน]
+- การ deploy: production = a0b91c4 ผ่าน Vercel Git (ตรวจกับ Vercel API 2026-11-28); main HEAD 9443b5d นำหน้าเฉพาะ commit ใน docs/ (PRODUCT.md 2026-10-23 ที่ว่า Git link ชี้ repo เก่า ล้าสมัยแล้ว)
 
 ## To-Be (docs/UPGRADE-PLAN.md และ PRODUCT.md)
 
@@ -52,7 +52,7 @@ flowchart LR
   SIM --> SAVE
   UI -.-> COUNTER["optional shared counter, country-level only (P1, if the product wants real visits)"]
   SMOKE["Playwright smoke: mark, simulate, clear (P2)"] -.-> UI
-  PUSH["push to main"] --> DEPLOY["Vercel Git deploy (owner action D9)"]
+  PUSH["push to main"] --> DEPLOY["Vercel Git deploy (owner action D9 done 2026-11-28)"]
 ```
 
 Sources: `docs/UPGRADE-PLAN.md` §Backlog, `PRODUCT.md` §Live URL and deploy state
@@ -64,9 +64,8 @@ Sources: `docs/UPGRADE-PLAN.md` §Backlog, `PRODUCT.md` §Live URL and deploy st
 | G1 | 5 เมืองคงที่บนแผนที่นามธรรม → เพิ่มเมืองหรือใช้การฉาย lat-lon ให้การจับคู่ time zone ละเอียดขึ้น (backlog; `PRODUCT.md` ระบุว่าแอปพักแก้โค้ดหลังรอบรีวิว 2026-11-20 จึงยังไม่เริ่ม) | todo | claude | `docs/UPGRADE-PLAN.md` §Backlog P1 |
 | G2 | ข้อมูลอยู่ในเบราว์เซอร์เดียว → ตัวนับร่วมแบบ privacy-safe ระดับประเทศ (ถ้าผลิตภัณฑ์ต้องการ visits จริง) | decide | owner | `docs/UPGRADE-PLAN.md` §Backlog P1 ("if the product wants") |
 | G3 | ไม่มี Playwright smoke test (มี vitest + CI) → smoke mark / simulate / clear | todo | claude | `docs/UPGRADE-PLAN.md` §Backlog P2 |
-| G4 | push ไป main ไม่ deploy (Vercel Git link ชี้ repo เก่า ตาม PRODUCT.md 2026-10-23) → push = deploy | decide | owner | `PRODUCT.md` §Live URL and deploy state, owner action D9 [ต้องยืนยัน] |
+| G4 | push ไป main ไม่ deploy (Vercel Git link ชี้ repo เก่า ตาม PRODUCT.md 2026-10-23) → push = deploy | done | owner | `PRODUCT.md` §Live URL and deploy state, owner action D9; Vercel API 2026-11-28: project `bookchaowalit-visitor-map-frontend` Git link → `bookchaowalit-website/marketing-visitor-map-web`, production branch `main` |
 
 ## Open questions
 
-- Vercel Git link ของโปรเจกต์นี้ถูกเชื่อมกับ repo ปัจจุบันแล้วหรือยัง (PRODUCT.md ลงวันที่ 2026-10-23)
 - ผลิตภัณฑ์ต้องการตัวนับ visits จริงหรือคงเป็นของเล่นแบบ client-only (G2)
