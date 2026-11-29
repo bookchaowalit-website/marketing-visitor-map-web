@@ -4,7 +4,7 @@ A browser-only "visitor atlas": mark your own visit near one of five fixed citie
 zone, or add simulated visitors; dots and a city register show the marks. Nothing is looked up or sent anywhere, and
 it is not analytics.
 
-Live: https://visitor-map.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://visitor-map.bookchaowalit.com (Vercel Git deploy: a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does
 
